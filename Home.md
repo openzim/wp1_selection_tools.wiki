@@ -7,7 +7,16 @@ This software is running on `mwcurator` machine as a Docker container.
 
 Docker image tag is always `latest`, which is refreshed at every push to `main` branch.
 
-Command to start the container is:
+
+If you want to deploy a new version of the image on `mwcurator`, you first have to run
+
+```
+sudo docker image pull ghcr.io/openzim/wp1_selection_tools
+sudo docker stop
+sudo docker rm wp1_selection_tools
+```
+
+Command to start the container is then:
 
 ```
 sudo docker run --name=wp1_selection_tools --volume=/data/wp1_selection_tools/data:/data --volume=/data/wp1_selection_tools/replica.my.cnf:/
@@ -15,7 +24,7 @@ root/replica.my.cnf --volume=/data/wp1_selection_tools/remote:/remote --volume=/
 ays --detach=true ghcr.io/openzim/wp1_selection_tools
 ```
 
-The tool is running thanks to a cron task inside the container:
+The tool itself is running thanks to a cron task inside the container:
 
 ```
 > cat /etc/cron.monthly/wp1_selection_tools
