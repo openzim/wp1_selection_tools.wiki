@@ -19,9 +19,7 @@ sudo docker rm wp1_selection_tools
 Command to start the container is then:
 
 ```
-sudo docker run --name=wp1_selection_tools --volume=/data/wp1_selection_tools/data:/data --volume=/data/wp1_selection_tools/replica.my.cnf:/
-root/replica.my.cnf --volume=/data/wp1_selection_tools/remote:/remote --volume=/data/wp1_selection_tools/.ssh/:/root/.ssh --restart=alw
-ays --detach=true ghcr.io/openzim/wp1_selection_tools
+sudo docker run --name=wp1_selection_tools --volume=/data/wp1_selection_tools/data:/data --volume=/data/wp1_selection_tools/replica.my.cnf:/root/replica.my.cnf --volume=/data/wp1_selection_tools/remote:/remote --volume=/data/wp1_selection_tools/.ssh/:/root/.ssh --restart=always --detach=true ghcr.io/openzim/wp1_selection_tools
 ```
 
 The tool itself is running thanks to a cron task inside the container:
